@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniGo - Public/Private University Forms in Ghana</title>
+  <style>
+    :root{
+      --primary-1: #000000;
+      --primary-2: #4a3535;
+      --muted: #e99a25;
+      --card-bg: linear-gradient(135deg,#ffffff,#faf9f7);
+      --text: #1a1a1a;
+      --accent-green: #28a745;
+      --whatsapp: #25D366;
+      --footer-bg: #111;
+      --footer-text: #ccc;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--muted);
+      color:var(--text);
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    #snow-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+    header{
+      background: linear-gradient(90deg,var(--primary-1),var(--primary-2));
+      color:#fff;
+      padding:28px 18px;
+      text-align:center;
+      box-shadow:0 3px 10px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 2;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: center; /* Center the header content horizontally */
+      gap: 28px; /* Slightly increased gap for balance */
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .logo-img {
+      height: 130px; /* Increased height for better visibility */
+      width: auto;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+      border: 4px solid #fff;
+      background: #fff;
+      transition: box-shadow 0.2s, transform 0.2s;
+      display: block;
+    }
+    .header-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    header h1{
+      margin:0;
+      font-size:2.8rem; /* Slightly larger for emphasis */
+      letter-spacing:0.4px;
+      text-align: left;
+    }
+    header p{
+      margin:8px 0 0;
+      font-size:1.25rem; /* Slightly larger for emphasis */
+      opacity:.95;
+      text-align: left;
+    }
+    main{max-width:1100px;margin:26px auto;padding:0 18px 48px;position:relative;z-index:1;}
+    h2{color:#333;text-align:center;margin-bottom:18px}
+    .university-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+    .uni-card{
+      background:var(--card-bg);
+      border:1px solid rgba(0,0,0,0.06);
+      padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.06);
+      display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s,box-shadow .18s
+    }
+    .uni-card:hover{transform:translateY(-6px);box-shadow:0 10px 28px rgba(0,0,0,0.08)}
+    .uni-title{font-size:1.05rem;color:var(--primary-1);margin:0 0 8px}
+    .uni-sub{font-size:.95rem;color:#444;margin:0 0 12px}
+    .fee{font-weight:700;margin-bottom:12px;color:#222}
+    .cta-row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:9px;text-decoration:none;font-weight:700}
+    .btn.call{background:var(--accent-green);color:#fff}
+    .btn.whatsapp{background:var(--whatsapp);color:#fff}
+    .btn:hover{transform:translateY(-2px)}
+    .small{font-size:.86rem;color:#666;margin-top:10px}
+    footer{background:var(--footer-bg);color:var(--footer-text);text-align:center;padding:14px 18px;margin-top:28px;position:relative;z-index:2;}
+    @media (max-width:600px){
+      .header-row {flex-direction: column; align-items: center; gap: 10px;}
+      .logo-img {height: 80px;}
+      header h1{font-size:1.4rem;}
+      .header-text {align-items: center;}
+      header p{text-align: center;}
+    }
+    @media (max-width:420px){
+      header h1{font-size:1.1rem}
+      .btn{padding:9px 12px;font-size:.95rem}
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow-canvas"></canvas>
+  <header>
+    <div class="header-row">
+      <img src="marvinn.png" alt="UniGo Logo" class="logo-img">
+      <div class="header-text">
+        <h1>UniGo</h1>
+        <p>Secure Your Public/Private University Forms Now – No Stress</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h2>Public Universities & Form Fees (GHS)</h2>
+    <div class="university-list">
+      <!-- 1 -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">University of Ghana (UG) — Legon</h3>
+          <p class="uni-sub">Largest and oldest public university in Ghana</p>
+          <div class="fee">Form fee: GHS 220</div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20University%20of%20Ghana%20(UG)%20application%20form">💬 WhatsApp</a>
+          </div>
+      
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">Kwame Nkrumah University of Science & Technology (KNUST)</h3>
+          <p class="uni-sub">Kumasi — leading science & tech university</p>
+          <div class="fee">Form fee: GHS 220</div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20KNUST%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">University of Cape Coast (UCC)</h3>
+          <p class="uni-sub">Cape Coast — strong arts & sciences programs</p>
+          <div class="fee">Form fee: GHS 220</div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/+233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20UCC%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">University for Development Studies (UDS)</h3>
+          <p class="uni-sub">Tamale — community-focused university</p>
+          <div class="fee">Form fee: GHS 200</div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20UDS%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">University of Education, Winneba (UEW)</h3>
+          <p class="uni-sub">Winneba — teacher training & education</p>
+          <div class="fee">Form fee: GHS 200</div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20UEW%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">University of Mines & Technology (UMaT)</h3>
+          <p class="uni-sub">Tarkwa — mining & engineering focused</p>
+          <div class="fee">Form fee: GHS 200</div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20UMaT%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">University of Energy & Natural Resources (UENR)</h3>
+          <p class="uni-sub">Sunyani — energy & environment programs</p>
+          <div class="fee">Form fee: GHS 200</div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/+233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20UENR%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">University of Professional Studies, Accra (UPSA)</h3>
+          <p class="uni-sub">Accra — business & professional studies</p>
+          <div class="fee">Form fee: GHS 200</div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/+233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20UPSA%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">Ghana Institute of Journalism (GIJ)</h3>
+          <p class="uni-sub">Accra — journalism & media studies</p>
+          <div class="fee">Form fee: GHS 180</div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20GIJ%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">Ghana Institute of Management & Public Administration (GIMPA)</h3>
+          <p class="uni-sub">Accra — management, public administration & law</p>
+          <div class="fee">Form fee: GHS 220</div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20GIMPA%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">C. K. Tedam University of Technology & Applied Sciences (CKT-UTAS)</h3>
+          <p class="uni-sub">Navrongo — tech & applied sciences</p>
+          <div class="fee">Form fee: GHS 200</div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call:+233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20CKT-UTAS%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">Simon Diedong Dombo University of Business & Integrated Development Studies (SDD-UBIDS)</h3>
+          <p class="uni-sub">Wa — business & development studies</p>
+          <div class="fee">Form fee: GHS 200</div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20SDD-UBIDS%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13 -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">Akenten Appiah-Menka University of Skills Training & Entrepreneurial Development (AAMUSTED)</h3>
+          <p class="uni-sub">Kumasi — skills training & entrepreneurship</p>
+          <div class="fee">Form fee: GHS 200</div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20AAMUSTED%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 14 -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">University of Health & Allied Sciences (UHAS)</h3>
+          <p class="uni-sub">Ho — health sciences & allied programs</p>
+          <div class="fee">Form fee: GHS 200</div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20UHAS%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Private Universities Section -->
+    <h2 style="margin-top:40px;">Private Universities & Form Fees (GHS)</h2>
+    <div class="university-list">
+      <!-- Ashesi University -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">Ashesi University</h3>
+          <p class="uni-sub">Berekuso — innovative private university</p>
+          <div class="fee">Form fee: GHS 150 <span style="color:#e99a25;">(Late admissions + GHS 50)</span></div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20Ashesi%20University%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <!-- Wisconsin International University College -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">Wisconsin International University College</h3>
+          <p class="uni-sub">Accra — international programs</p>
+          <div class="fee">Form fee: GHS 200 <span style="color:#e99a25;">(local applicants)</span></div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20Wisconsin%20International%20University%20College%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <!-- Central University -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">Central University</h3>
+          <p class="uni-sub">Miotso — undergraduate, postgraduate & diploma programs</p>
+          <div class="fee">
+            Undergraduate: GHS 200<br>
+            Postgraduate: GHS 250<br>
+            Diploma: GHS 200
+          </div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20Central%20University%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <!-- Dominion University College -->
+      <div class="uni-card">
+        <div>
+          <h3 class="uni-title">Dominion University College</h3>
+          <p class="uni-sub">Accra — private Christian university</p>
+          <div class="fee" style="color:#e99a25;">Form fee: Not publicly available — fee not found</div>
+        </div>
+        <div>
+          <div class="cta-row">
+            <a class="btn call" href="tel:+233532719501">📞 Call: +233532719501</a>
+            <a class="btn whatsapp" target="_blank" href="https://wa.me/233532719501?text=Hi%20UniGo%2C%20I%20want%20to%20order%20the%20Dominion%20University%20College%20application%20form">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    ❤️© 2025 UniGo. all rights reserved.
+  </footer>
+  <script>
+    // Snow animation
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+    window.addEventListener('resize', resizeCanvas);
+
+    // Snowflake properties
+    const snowflakes = [];
+    const snowCount = 80;
+
+    for(let i=0; i<snowCount; i++){
+      snowflakes.push({
+        x: Math.random()*width,
+        y: Math.random()*height,
+        r: Math.random()*3+1,
+        d: Math.random()*snowCount,
+        speed: Math.random()*1.5+0.5
+      });
+    }
+
+    function drawSnowflakes(){
+      ctx.clearRect(0,0,width,height);
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.beginPath();
+      for(let i=0; i<snowCount; i++){
+        let f = snowflakes[i];
+        ctx.moveTo(f.x, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI*2, true);
+      }
+      ctx.fill();
+      moveSnowflakes();
+    }
+
+    let angle = 0;
+    function moveSnowflakes(){
+      angle += 0.01;
+      for(let i=0; i<snowCount; i++){
+        let f = snowflakes[i];
+        f.y += f.speed;
+        f.x += Math.sin(angle)*2;
+        if(f.y > height){
+          f.y = 0;
+          f.x = Math.random()*width;
+        }
+        if(f.x > width){
+          f.x = 0;
+        }
+        if(f.x < 0){
+          f.x = width;
+        }
+      }
+    }
+
+    setInterval(drawSnowflakes, 33);
+  </script>
+</body>
+</html>
